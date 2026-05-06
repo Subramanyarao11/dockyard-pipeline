@@ -1,0 +1,40 @@
+services:
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "${API_PORT:-3001}:3001"
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+      - uploads:/app/uploads
+      - deployed:/app/deployed
+      - sqlite:/app/data
+    environment:
+      - NODE_ENV=production
+      - DATABASE_URL=file:/app/data/dev.db
+      - CADDY_ADMIN_URL=http://caddy:2019
+      - CONTAINER_PORT_START=4000
+      - CONTAINER_PORT_END=4999
+      - PUBLIC_HOST=${PUBLIC_HOST:-localhost}
+    depends_on:
+      - caddy
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+
+  caddy:
+    image: caddy:2-alpine
+    ports:
+      - "80:80"
+      - "2019:2019"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile
+      - caddy_data:/data
+    restart: unless-stopped
+
+volumes:
+  uploads:
+  deployed:
+  sqlite:
+  caddy_data:
+

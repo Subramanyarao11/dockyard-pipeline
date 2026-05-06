@@ -1,0 +1,23 @@
+{
+  admin 0.0.0.0:2019 {
+    # Allow admin API calls from within the docker network (API container)
+    # and from local development tools.
+    origins caddy localhost 127.0.0.1
+    enforce_origin
+  }
+}
+
+:80 {
+  handle /api/* {
+    reverse_proxy api:3001
+  }
+
+  handle /deployments/* {
+    reverse_proxy api:3001
+  }
+
+  handle {
+    reverse_proxy api:3001
+  }
+}
+

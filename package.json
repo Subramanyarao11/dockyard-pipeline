@@ -1,0 +1,18 @@
+{
+  "private": true,
+  "workspaces": [
+    "apps/*"
+  ],
+  "devDependencies": {
+    "turbo": "^2.4.2"
+  },
+  "scripts": {
+    "dev": "turbo run dev",
+    "build": "turbo run build --filter=api --filter=client",
+    "start": "node apps/api/dist/main",
+    "e2e:smoke": "node scripts/smoke-e2e.mjs",
+    "e2e:smoke:caddy": "node scripts/smoke-e2e-caddy.mjs"
+  },
+  "packageManager": "npm@10.7.0"
+}
+
